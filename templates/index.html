@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Liver Disease Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad390);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      font-weight: 700;
+      color: #d63384;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #444;
+    }
+
+    .btn-custom {
+      background: linear-gradient(45deg, #ff6f61, #d63384);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      width: 100%;
+      padding: 12px;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(45deg, #d63384, #ff6f61);
+      transform: translateY(-2px);
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-card">
+    <h2>🩺 Liver Disease Prediction</h2>
+    <form action="/predict" method="post">
+
+      <div class="mb-3">
+        <label class="form-label">Age</label>
+        <input type="number" class="form-control" name="Age" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Gender</label>
+        <select class="form-select" name="Gender" required>
+          <option value="1">Male</option>
+          <option value="0">Female</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Total Bilirubin</label>
+        <input type="number" step="0.1" class="form-control" name="Total_Bilirubin" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Alkaline Phosphotase</label>
+        <input type="number" class="form-control" name="Alkaline_Phosphotase" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Alamine Aminotransferase</label>
+        <input type="number" class="form-control" name="Alamine_Aminotransferase" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Aspartate Aminotransferase</label>
+        <input type="number" class="form-control" name="Aspartate_Aminotransferase" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Total Proteins</label>
+        <input type="number" step="0.1" class="form-control" name="Total_Protiens" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Albumin</label>
+        <input type="number" step="0.1" class="form-control" name="Albumin" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Albumin & Globulin Ratio</label>
+        <input type="number" step="0.1" class="form-control" name="Albumin_and_Globulin_Ratio" required>
+      </div>
+
+      <button type="submit" class="btn btn-custom mt-3">🔍 Predict</button>
+    </form>
+  </div>
+
+</body>
+</html>
